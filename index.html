@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Infinity Transcode by TechNode Studio</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="mark.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@200;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#02040a;--ink:#e6e9ef;--dim:#868e9c;--blue:#2bb6f6;--line:#ffffff17;color-scheme:dark}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;
+padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px,env(safe-area-inset-left))}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(60% 45% at 85% 5%,#0b3a5c66,transparent 70%),radial-gradient(50% 40% at 0 100%,#8d9bb41c,transparent 70%)}
+.sky i{position:absolute;width:150vmax;height:52vmax;right:-70vmax;top:-8vmax;border:1px solid #2bb6f630;border-radius:50%;transform:rotate(-19deg)}
+.sky i+i{width:175vmax;height:70vmax;top:-17vmax;border-color:#ffffff0d}
+.sky:after{content:"";position:absolute;inset:0;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+header,main,footer{max-width:1080px;margin:auto}
+header{display:flex;align-items:center;gap:12px;padding:20px 0;font:500 16px Poppins,sans-serif}
+header img{width:52px;mix-blend-mode:screen}
+h1{font:200 clamp(38px,7vw,76px)/1.08 Poppins,sans-serif;letter-spacing:-.035em;max-width:13ch;margin:6vh 0 16px}
+p{color:var(--dim);max-width:54ch}
+.work{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin:44px 0 80px;align-items:start}
+@media(max-width:820px){.work{grid-template-columns:1fr}}
+.stage{position:relative;min-height:380px;display:grid;place-items:center;padding:24px;text-align:center;border:1px solid var(--line);border-radius:6px;background:#070b14b8;backdrop-filter:blur(12px)}
+.stage.over{border-color:var(--blue)}
+video{max-width:100%;max-height:62vh;background:#000}video.crop{aspect-ratio:9/16;object-fit:cover;height:52vh}
+button,.btn,select,input{font:500 15px Inter,sans-serif;min-height:48px;border-radius:4px;border:1px solid var(--line);background:#0b111d;color:var(--ink);padding:0 16px}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.main{background:linear-gradient(#5accfb,var(--blue));color:#02121d;border:0;width:100%;min-height:58px;margin-top:16px}
+button:disabled{opacity:.35}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+label{display:block;color:var(--dim);font-size:13px;margin-top:12px}label>*{display:block;width:100%;margin-top:4px}
+summary{cursor:pointer;padding:14px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin-top:16px;font-variant-numeric:tabular-nums}dt{color:var(--dim)}
+progress{width:100%;height:3px;appearance:none;margin:18px 0;border:0}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--blue)}
+#error{color:#ff9d9d;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center}footer img{width:min(260px,70%);mix-blend-mode:screen}
+</style></head><body>
+<div class="sky" aria-hidden="true"><i></i><i></i></div>
+<header><img src="mark.jpg" alt="TechNode Studio">Infinity Transcode</header>
+<main>
+<h1>Give TikTok your best copy.</h1>
+<p>Prepare a sharp, upload-ready MP4 from any clip up to 500 MB. TikTok still re-compresses uploads, so final quality is its call.</p>
+<div class="work">
+<section>
+ <div class="stage" id="stage">
+  <div id="empty"><p>Drop a video here, or</p><br><label class="btn" for="file">Choose video</label></div>
+  <video id="player" controls playsinline hidden></video>
+ </div>
+ <input type="file" id="file" accept="video/*,.mkv" hidden>
+ <dl id="info"></dl>
+</section>
+<section>
+ <label>Preset<select id="preset">
+  <option value="hq">TikTok HQ (recommended)</option><option value="p60">TikTok 1080p 60 FPS</option><option value="p30">TikTok 1080p 30 FPS</option>
+  <option value="max">TikTok maximum quality</option><option value="small">TikTok smaller file</option><option value="copy">Original quality, convert format</option></select></label>
+ <details><summary>Advanced settings</summary><div class="two">
+  <label>Resolution<select id="res"><option>720</option><option selected>1080</option><option>2160</option></select></label>
+  <label>Max FPS<select id="fps"><option value="0">Source</option><option>30</option><option selected>60</option></select></label>
+  <label>Aspect ratio<select id="aspect"><option value="keep">Keep original</option><option value="crop">Crop to 9:16</option><option value="pad">Fit in 9:16</option></select></label>
+  <label>Codec<select id="codec"><option value="h264">H.264</option><option value="h265">H.265</option></select></label>
+  <label>CRF (lower is better)<input id="crf" type="number" min="14" max="30" value="18"></label>
+  <label>Video Mbps (0 uses CRF)<input id="vbr" type="number" min="0" max="80" value="0"></label>
+  <label>Audio kbps<select id="abr"><option>128</option><option>192</option><option>256</option><option selected>320</option></select></label>
+  <label>Encoding speed<select id="speed"><option>veryfast</option><option>fast</option><option selected>medium</option><option>slow</option></select></label>
+ </div></details>
+ <button class="main" id="go" disabled>Transcode video</button>
+ <div id="working" hidden><progress id="bar" max="100"></progress><p id="status" aria-live="polite"></p><br><button id="cancel">Cancel processing</button></div>
+ <div id="done" hidden><a class="btn main" id="download">Download HQ video</a><dl id="out"></dl><br><button id="again">Process another video</button></div>
+ <p id="error" role="alert"></p>
+ <p style="font-size:13px;margin-top:20px">Processing happens on the server. Your source is deleted after encoding, and the export within about 30 minutes.</p>
+</section></div></main>
+<footer><p style="margin:auto">Made by</p><img src="maker.jpg" alt="TechNode Studio: gadgets, tech, collectibles, toys"></footer>
+<script src="app.js"></script></body></html>
